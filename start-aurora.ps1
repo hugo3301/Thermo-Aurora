@@ -2,7 +2,8 @@
 $ErrorActionPreference = 'Stop'
 $env:PATH="D:\AuroraOS\bin;D:\DockerDesktop\resources\bin;$env:PATH"
 if (!(Get-NetTCPConnection -LocalPort 18735 -State Listen -ErrorAction SilentlyContinue)) {
-    Start-Process D:\AuroraTools\env\Scripts\python.exe -ArgumentList "`"$PSScriptRoot\bridge\bridge.py`"" -WindowStyle Hidden
+    New-Item -ItemType Directory -Force "$PSScriptRoot\runtime" | Out-Null
+    Start-Process D:\AuroraTools\env\Scripts\python.exe -ArgumentList "`"$PSScriptRoot\bridge\bridge.py`"" -WindowStyle Hidden -RedirectStandardOutput "$PSScriptRoot\runtime\bridge.log" -RedirectStandardError "$PSScriptRoot\runtime\bridge.err"
 }
 Push-Location D:\project_avrora
 try {
@@ -15,7 +16,8 @@ try {
         if ($LASTEXITCODE) {throw 'Deployment failed'}
     }
     sfdk emulator exec -- invoker --type=silica-qt5 --single-instance --no-wait /usr/bin/ru.tpu.Thermo
-    if ($LASTEXITCODE) {throw 'Launch failed'}
+    if ($LASTEXITCODE) {
+        sfdk emulator exec -- pidof ru.tpu.Thermo
+        if ($LASTEXITCODE) {throw 'Launch failed'}
+    }
 } finally {Pop-Location}
-
-
