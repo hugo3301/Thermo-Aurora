@@ -5,7 +5,7 @@ import sqlite3
 import os
 from datetime import datetime
 
-root = Path(os.getenv("THERMO_DATA") or Path(os.environ["APPDATA"]) / "ru.tpu.Thermo")
+root = Path(os.getenv("THERMO_DATA") or Path(os.environ["APPDATA"]) / "ru.tpu.Fakel")
 with (root / "measurements.csv").open(encoding="utf-8", newline="") as stream:
     rows = list(csv.DictReader(stream))
 with sqlite3.connect((root / "thermo.sqlite").as_uri()+"?mode=ro", uri=True) as db:

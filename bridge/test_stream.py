@@ -19,11 +19,11 @@ with tempfile.TemporaryDirectory(dir=root / "build") as temp, socket.create_serv
     shutil.copytree(root / "app", work / "app")
     header = work / "app/monitor.h"
     header.write_text(header.read_text(encoding="utf-8").replace("host, 18735", f'QStringLiteral("127.0.0.1"), {server.getsockname()[1]}').replace("start(4800)", "start(1500)"),encoding="utf-8")
-    for args in [["qmake.exe","app/ru.tpu.Thermo.pro","CONFIG+=release"],["mingw32-make.exe","-j4"]]:
+    for args in [["qmake.exe","app/ru.tpu.Fakel.pro","CONFIG+=release"],["mingw32-make.exe","-j4"]]:
         subprocess.run([shutil.which(args[0],path=env["PATH"]),*args[1:]],cwd=temp,env=env,check=True,stdout=subprocess.DEVNULL)
     server.settimeout(8)
     for count in (1,2):
-        with subprocess.Popen([work / "release/ru.tpu.Thermo.exe"],cwd=temp,env=env) as proc:
+        with subprocess.Popen([work / "release/ru.tpu.Fakel.exe"],cwd=temp,env=env) as proc:
             with server.accept()[0] as client:
                 client.sendall(b"T1,DS18B")
                 time.sleep(0.15)

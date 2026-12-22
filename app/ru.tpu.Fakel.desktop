@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Факел
+Exec=/usr/bin/ru.tpu.Fakel
+Icon=ru.tpu.Fakel
+X-Nemo-Application-Type=silica-qt5
+
+[X-Application]
+Permissions=Internet;Bluetooth
+OrganizationName=ru.tpu
+ApplicationName=Fakel
+ExecDBus=/usr/bin/ru.tpu.Fakel

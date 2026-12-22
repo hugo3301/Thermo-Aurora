@@ -1,5 +1,5 @@
 TEMPLATE = app
-TARGET = ru.tpu.Thermo
+TARGET = ru.tpu.Fakel
 CONFIG += c++14
 QT += quick network sql
 SOURCES += main.cpp
@@ -8,9 +8,10 @@ RESOURCES += ui.qrc
 unix {
     CONFIG += link_pkgconfig
     PKGCONFIG += auroraapp
+    QT += dbus
     DEFINES += AURORA
     target.path = /usr/bin
-    desktop.files = ru.tpu.Thermo.desktop
+    desktop.files = ru.tpu.Fakel.desktop
     desktop.path = /usr/share/applications
     INSTALLS += target desktop
 }

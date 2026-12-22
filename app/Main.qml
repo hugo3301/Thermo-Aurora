@@ -17,7 +17,7 @@ Rectangle {
     function label(n){return values.length ? n.toFixed(2)+"°" : "—"}
     Item {
         width: Math.min(parent.width-36*k,510*k); height: parent.height-42*k; anchors.centerIn: parent
-        Text {text:"Термометр"; font.pixelSize:26*k; font.bold:true; color:ink}
+        Text {text:"Факел"; font.pixelSize:26*k; font.bold:true; color:ink}
         Rectangle {
             anchors.right:parent.right; width:124*k; height:32*k; radius:16*k
             color:meter.live?"#d1eee5":"#ffe3c2"
@@ -107,6 +107,15 @@ Rectangle {
         }
         Column {
             visible:settings; y:body.y; width:body.width; spacing:14*k
+            Rectangle {
+                visible:meter.supportsBluetooth
+                width:parent.width; height:46*k; radius:10*k; color:accent
+                Text {anchors.centerIn:parent; color:"white"; font.pixelSize:16*k
+                    text:meter.bluetooth ? "Переподключить HC-05" : "Подключить HC-05"}
+                MouseArea {anchors.fill:parent; onClicked:{ip.focus=false; meter.openBluetooth()}}
+            }
+            Text {visible:meter.supportsBluetooth; width:parent.width; wrapMode:Text.Wrap; color:muted; font.pixelSize:14*k
+                text:(meter.bluetooth ? "Bluetooth · "+meter.state : "Активен TCP")+"\nHC-05 · 98:DA:50:03:E6:74 · SPP · 1.0.2"+(meter.bluetooth && meter.radioDetail ? "\n"+meter.radioDetail : "")}
             Text {text:"Адрес компьютера"; font.pixelSize:19*k; font.bold:true; color:ink}
             Rectangle {
                 width:parent.width; height:48*k; color:"white"; radius:10*k
@@ -114,15 +123,14 @@ Rectangle {
             }
             Rectangle {
                 width:parent.width; height:46*k; radius:10*k; color:accent
-                Text {anchors.centerIn:parent; text:"Подключиться"; color:"white"; font.pixelSize:16*k}
+                Text {anchors.centerIn:parent; text:"Подключиться по TCP"; color:"white"; font.pixelSize:16*k}
                 MouseArea {anchors.fill:parent; onClicked:{ip.focus=false; meter.openHost(ip.text)}}
             }
-            Text {width:parent.width; wrapMode:Text.Wrap; color:muted; font.pixelSize:14*k; text:"TCP 18735   ·   DS18B20 на D3\nНа этом ПК — 127.0.0.1\nВ эмуляторе QEMU — 10.0.2.2"}
+            Text {width:parent.width; wrapMode:Text.Wrap; color:muted; font.pixelSize:14*k; text:"TCP 18735   ·   DS18B20 на D3\nНа этом ПК — 127.0.0.1\nВ VirtualBox с NAT — 10.0.2.2"}
             Text {text:"Хранилище"; font.pixelSize:19*k; font.bold:true; color:ink}
             Text {width:parent.width; wrapMode:Text.WrapAnywhere; color:muted; font.pixelSize:13*k; text:meter.folder+"\n\nmeasurements.csv\nthermo.sqlite"}
         }
         Text {anchors.bottom:parent.bottom; width:parent.width; elide:Text.ElideRight; font.pixelSize:13*k; color:meter.warning?"#a84820":muted; text:meter.warning||("Записей в SQLite    "+meter.total+"     ·     CSV")}
     }
 }
-
 

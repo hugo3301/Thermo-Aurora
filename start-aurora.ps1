@@ -1,4 +1,4 @@
-﻿param([switch]$Install)
+param([switch]$Install)
 $ErrorActionPreference = 'Stop'
 $env:PATH="D:\AuroraOS\bin;D:\DockerDesktop\resources\bin;$env:PATH"
 if (!(Get-NetTCPConnection -LocalPort 18735 -State Listen -ErrorAction SilentlyContinue)) {
@@ -12,12 +12,12 @@ try {
         if ($LASTEXITCODE) {throw 'Emulator start failed'}
     }
     if ($Install) {
-        sfdk -c 'device=Aurora OS эмулятор 5.2.1.200' -c target=AuroraOS-5.2.1.200-x86_64 deploy --sdk --keepUserData Thermo-x86_64/RPMS/ru.tpu.Thermo-1.0.0-3.x86_64.rpm
+        sfdk -c 'device=Aurora OS эмулятор 5.2.1.200' -c target=AuroraOS-5.2.1.200-x86_64 deploy --sdk --keepUserData Fakel-x86_64/RPMS/ru.tpu.Fakel-1.0.2-1.x86_64.rpm
         if ($LASTEXITCODE) {throw 'Deployment failed'}
     }
-    sfdk emulator exec -- invoker --type=silica-qt5 --single-instance --no-wait /usr/bin/ru.tpu.Thermo
+    sfdk emulator exec -- invoker --type=silica-qt5 --single-instance --no-wait /usr/bin/ru.tpu.Fakel
     if ($LASTEXITCODE) {
-        sfdk emulator exec -- pidof ru.tpu.Thermo
+        sfdk emulator exec -- pidof ru.tpu.Fakel
         if ($LASTEXITCODE) {throw 'Launch failed'}
     }
 } finally {Pop-Location}
